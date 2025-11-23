@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+ <title> swagass page </title>
+ <link href="/style.css" rel="stylesheet" type="text/css" media="all">
+ <link rel="stylesheet" href="https://unpkg.com/7.css">
+</head>
+ <body>
+ 
+ <style>
+ body {
+background-image: url('https://warrnoff.neocities.org/background.png');
+background-color: #cccccc;
+ background-position: center; 
+  background-repeat: repeat; 
+  background-size: 100px 100px;
+  overflow: hidden;
+}
+html {
+overflow: scroll;
+overflow-x: hidden;
+}
+::-webkit-scrollbar {
+width: 0; 
+background: transparent; 
+}
+::-webkit-scrollbar-thumb {
+background: transparent;
+}
+ body {
+       margin: 0;
+       height: 100%
+      font-family: Georgia, serif;
+    }
+
+    header {
+      background-color: #F2E200;
+      padding: 0px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      flex-shrink: 0
+    }
+
+    header img {
+      height: 100px;
+    }
+    
+    .main {
+      display: flex;
+      width: 100%;
+      min-height: 80vh; 
+    }
+
+ .buttons {
+      width: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 10px;
+    }
+
+   
+    .buttons img {
+      width: 100px;
+      cursor: pointer;
+      transition: transform 0.2s; 
+    }
+
+    /* Hover effect */
+    .buttons img:hover {
+      transform: scale(1.1); 
+    }
+    
+    .bracket {
+      flex: 1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      font-size: 25px;
+      padding: 20px;
+      color: white;
+      overflow: auto; 
+    }
+
+    .bracket::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://warrnoff.neocities.org/brcktthing.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.3;
+      z-index: 0;
+    }
+.bracket-text {
+  font-family: Georgia, serif; 
+    }
+
+    .bracket-content {
+      position: relative;
+  
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      width: 100%;
+      max-width: 90%;
+      z-index: 1;
+    }
+
+    .bracket-content img {
+      display: block;
+      margin: 10px auto;
+      max-width: 100px;
+    }
+
+    .bracket-content a {
+      color: #C300FF;
+      text-decoration: none;
+    }
+</style>
+<header>
+  <img src="https://warrnoff.neocities.org/headerimg.png" alt="fuckyou">
+</header>
+<div class="main">
+<div class="buttons">
+  <img src="https://warrnoff.neocities.org/homebutton.png" alt="shit" 
+       onclick="updateBracket('content1')" 
+       onmouseover="hoverButton(this,'https://warrnoff.neocities.org/homebutton2.png')" 
+       onmouseout="hoverButton(this,'https://warrnoff.neocities.org/homebutton.png')">
+
+  <img src="https://warrnoff.neocities.org/Warrenbutton.png" alt="shit" 
+       onclick="updateBracket('content2')" 
+       onmouseover="hoverButton(this,'https://warrnoff.neocities.org/Warrenbutton2.png')" 
+       onmouseout="hoverButton(this,'https://warrnoff.neocities.org/Warrenbutton.png')">
+
+  <img src="https://warrnoff.neocities.org/Infobutton.png" alt="shit" 
+       onclick="updateBracket('content3')" 
+       onmouseover="hoverButton(this,'https://warrnoff.neocities.org/Infobutton2.png')" 
+       onmouseout="hoverButton(this,'https://warrnoff.neocities.org/Infobutton.png')">
+</div>
+
+
+  <div class="bracket">
+    <div class="bracket-content" id="bracketContent">
+  
+    </div>
+  </div>
+</div>
+
+<script>
+  const bracketData = {
+    content1: `<a href="https://warrnoff.neocities.org/" target="blank">
+    <img src="https://warrnoff.neocities.org/warrenskull.png" alt="shit"></a>
+      <p><span class="bracket-text"> Welcome to the welcome to the Hi. Ja sam Warren hi. This page is dedicated to the brave musicians of chicago. Idk how you got here or how you know me, but fuck you. I hope if you know me we r besties or somethin, but if not then fuck you. Will there be more stuff here? Maybe. Is all of this made by chatgpt, yes. If you have any further concerns about this site or myself, you can contact us at +918210809266. Fuck you</span>.</p>
+      <img src="https://warrnoff.neocities.org/warrenskull.png" alt="shit">
+      
+    `,
+    content2: `<a href="https://www.youtube.com/@WarrenZevonOnMV/videos" target="_blank">
+  <img src="https://warrnoff.neocities.org/warrenalbum.png" alt="Image 1">
+</a>
+<p><span class="bracket-text">Warren Zevon, born on January 24, 1947 in Chicago, was a swagass musician. Making some coolass tracks he lived a long and furfilling life dying of cancer on September 7, 2003, aged 56. He's been induced into the rock nd roll hall of fame on November 8, 2025. Go listen to some of his shit!! </span>.</p>
+      
+    `,
+    content3: `
+      <a href="https://maps.app.goo.gl/rCK6ARGf3MJz9viW6" target="_blank">
+  <img src="https://warrnoff.neocities.org/telefon.png" alt="shit">
+</a>
+<p><span class="bracket-text">I do not have any and all social media, please contact me here</span>.</p>
+    `
+  };
+
+  function updateBracket(key) {
+    document.getElementById('bracketContent').innerHTML = bracketData[key];
+  }
+  document.getElementById('bracketContent').innerHTML = bracketData['content1'];
+
+  function updateBracket(key) {
+    document.getElementById('bracketContent').innerHTML = bracketData[key];
+  }
+  function hoverButton(imgElement, newSrc) {
+    imgElement.src = newSrc;
+  }
+   
+</script>
+</body>
+</html>
